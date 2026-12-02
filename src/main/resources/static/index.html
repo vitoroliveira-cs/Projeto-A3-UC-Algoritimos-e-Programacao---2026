@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alerta Vida · Alertas de doação de sangue compatíveis com você</title>
+  <meta name="description" content="O Alerta Vida conecta hemocentros e hospitais a doadores de sangue. Receba apenas os alertas compatíveis com o seu tipo sanguíneo, cidade e intervalo entre doações.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf7f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#130e10" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Alerta Vida">
+  <meta property="og:title" content="Alerta Vida · Doe sangue quando e onde for preciso">
+  <meta property="og:description" content="Alertas de doação de sangue compatíveis com o seu perfil, enviados por instituições verificadas.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5s6.5 6.6 6.5 11.1a6.5 6.5 0 0 1-13 0C5.5 9.1 12 2.5 12 2.5z' fill='%23be123c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Alerta Vida",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Conecta instituições de saúde a doadores de sangue, exibindo apenas alertas compatíveis com o perfil de cada doador."
+    }
+  </script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <!-- Ícones (sprite SVG): reutilizados com <use href="#icon-nome"> -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 2.5s6.5 6.6 6.5 11.1a6.5 6.5 0 0 1-13 0C5.5 9.1 12 2.5 12 2.5z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M4 20.5V5.5L13 3v17.5"/><path d="M13 9l7 2v9.5"/><path d="M2.5 20.5h19"/><path d="M8 8.5h1.5M8 12h1.5M8 15.5h1.5"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4.5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8.5A1.5 1.5 0 0 1 5.5 7H10"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 5.6 7.3L4 9"/><path d="M4 4.5V9h4.5"/><path d="M4 12.5a8 8 0 0 0 14.4 4.2L20 15"/><path d="M20 19.5V15h-4.5"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h4"/><path d="m15 8 4 4-4 4M19 12H9.5"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 7.5 3 3"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2z"/><path d="M10 21h4"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.6 6.9A15.6 15.6 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="#/inicio" aria-label="Alerta Vida, página inicial">
+        <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-drop"/></svg></span>
+        <span class="brand__name">Alerta Vida</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#/inicio" data-route="inicio"><svg class="icon nav__icon" aria-hidden="true"><use href="#icon-home"/></svg><span class="nav__label">Início</span></a></li>
+          <li><a class="nav__link" href="#/doador" data-route="doador"><svg class="icon nav__icon" aria-hidden="true"><use href="#icon-user"/></svg><span class="nav__label">Doador</span></a></li>
+          <li><a class="nav__link" href="#/instituicao" data-route="instituicao"><svg class="icon nav__icon" aria-hidden="true"><use href="#icon-building"/></svg><span class="nav__label">Instituição</span></a></li>
+          <li><a class="nav__link" href="#/admin" data-route="admin"><svg class="icon nav__icon" aria-hidden="true"><use href="#icon-shield"/></svg><span class="nav__label">Admin</span></a></li>
+          <li><a class="nav__link" href="#/regras" data-route="regras"><svg class="icon nav__icon" aria-hidden="true"><use href="#icon-clipboard"/></svg><span class="nav__label">Requisitos</span></a></li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+
+    <!-- ============================ INÍCIO ============================ -->
+    <section class="view" data-view="inicio" aria-labelledby="t-inicio">
+      <div class="hero">
+        <svg class="hero__art" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-drop"/></svg>
+        <p class="eyebrow">Doação de sangue, sem perder a oportunidade</p>
+        <h1 class="hero__title" id="t-inicio" tabindex="-1">Seu sangue chega a quem precisa, na hora certa.</h1>
+        <p class="hero__lead">Hemocentros e hospitais publicam alertas. Você vê somente os que combinam com o seu tipo sanguíneo, a sua cidade e o seu intervalo entre doações.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#/doador"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>Sou doador</a>
+          <a class="btn btn--secondary" href="#/instituicao"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>Sou instituição</a>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="t-como">
+        <h2 class="section__title" id="t-como">Como funciona</h2>
+        <ol class="steps">
+          <li class="steps__item card"><h3 class="steps__title">Instituição aprovada publica</h3><p class="muted">Só cadastros verificados pelo Administrador podem criar alertas, o que evita campanhas falsas.</p></li>
+          <li class="steps__item card"><h3 class="steps__title">O sistema cruza os dados</h3><p class="muted">Tipo sanguíneo, cidade e intervalo mínimo desde a última doação definem quem vê cada alerta.</p></li>
+          <li class="steps__item card"><h3 class="steps__title">Você agenda direto</h3><p class="muted">O Alerta Vida só conecta e informa. O agendamento acontece no canal oficial da instituição.</p></li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="t-perfis">
+        <h2 class="section__title" id="t-perfis">Escolha seu perfil</h2>
+        <div class="grid grid--3">
+          <a class="card card--interactive tile" href="#/doador"><span class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg></span><h3 class="tile__title">Doador</h3><p class="muted">Cadastre-se, acompanhe seu intervalo e veja alertas compatíveis.</p></a>
+          <a class="card card--interactive tile" href="#/instituicao"><span class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg></span><h3 class="tile__title">Instituição</h3><p class="muted">Cadastre o hemocentro ou hospital e publique alertas de sangue.</p></a>
+          <a class="card card--interactive tile" href="#/admin"><span class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span><h3 class="tile__title">Administrador</h3><p class="muted">Acesso protegido por senha para aprovar ou rejeitar cadastros de instituições.</p></a>
+        </div>
+      </section>
+
+      <aside class="callout callout--info" aria-label="Privacidade">
+        <svg class="icon callout__icon" aria-hidden="true"><use href="#icon-lock"/></svg>
+        <p><strong>Privacidade em primeiro lugar.</strong> O tipo sanguíneo é dado de saúde, considerado sensível pela LGPD. Coletamos só o necessário e nenhuma instituição recebe a lista de doadores.</p>
+      </aside>
+    </section>
+
+    <!-- ============================ DOADOR ============================ -->
+    <section class="view" data-view="doador" aria-labelledby="t-doador" hidden>
+      <header class="view__head">
+        <p class="eyebrow">Perfil</p>
+        <h1 class="view__title" id="t-doador" tabindex="-1">Doador</h1>
+        <p class="view__lead">Cadastre-se para ver os alertas compatíveis com você e acompanhar quando pode doar de novo.</p>
+      </header>
+
+      <div id="d-guest" class="card auth" data-auth>
+        <fieldset class="segmented">
+          <legend class="visually-hidden">Como deseja continuar?</legend>
+          <label class="segmented__item"><input type="radio" name="d-mode" value="login" checked><span class="segmented__label">Já tenho ID</span></label>
+          <label class="segmented__item"><input type="radio" name="d-mode" value="register"><span class="segmented__label">Quero me cadastrar</span></label>
+        </fieldset>
+
+        <form id="d-form-login" class="form" data-mode="login" novalidate>
+          <div class="field">
+            <label class="field__label" for="d-login-id">Seu ID de acesso</label>
+            <input class="field__control" id="d-login-id" name="id" type="number" inputmode="numeric" min="1" step="1" required autocomplete="off" aria-describedby="d-login-hint">
+            <p class="field__hint" id="d-login-hint">É o número que você recebeu ao se cadastrar.</p>
+          </div>
+          <div class="form__actions"><button class="btn btn--primary btn--block" type="submit">Entrar</button></div>
+        </form>
+
+        <form id="d-form-register" class="form form--grid" data-mode="register" novalidate hidden>
+          <div class="field field--wide">
+            <label class="field__label" for="d-nome">Nome completo</label>
+            <input class="field__control" id="d-nome" name="nome" type="text" required minlength="3" maxlength="100" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="field__label" for="d-nasc">Data de nascimento</label>
+            <input class="field__control" id="d-nasc" name="dataNascimento" type="date" required autocomplete="bday" aria-describedby="d-nasc-hint" data-min-message="Doadores podem ter no máximo 69 anos." data-max-message="Doadores precisam ter pelo menos 16 anos.">
+            <p class="field__hint" id="d-nasc-hint">Doadores têm de 16 a 69 anos.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="d-cidade">Cidade</label>
+            <input class="field__control" id="d-cidade" name="cidade" type="text" required minlength="2" maxlength="60" autocomplete="address-level2">
+          </div>
+          <div class="field field--wide">
+            <label class="field__label" for="d-tipo">Tipo sanguíneo</label>
+            <select class="field__control" id="d-tipo" name="tipoSanguineo" required data-blood-select><option value="">Selecione</option></select>
+          </div>
+          <p class="note field--wide"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>Seu tipo sanguíneo nunca é exibido para instituições.</p>
+          <div class="form__actions field--wide"><button class="btn btn--primary btn--block" type="submit">Criar cadastro</button></div>
+        </form>
+      </div>
+
+      <div id="d-session" hidden>
+        <div id="d-welcome" class="callout callout--success" role="status" hidden>
+          <svg class="icon callout__icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          <div class="callout__body">
+            <p><strong>Cadastro concluído!</strong> Guarde seu ID de acesso: <strong class="callout__code" id="d-welcome-id"></strong></p>
+            <p class="muted">Você vai precisar dele para entrar novamente.</p>
+          </div>
+          <button class="btn btn--secondary btn--sm" id="d-copy-id" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copiar ID</button>
+        </div>
+
+        <article class="card profile" aria-label="Meu perfil">
+          <div class="profile__main">
+            <span class="avatar" id="d-avatar" aria-hidden="true"></span>
+            <div class="profile__text">
+              <h2 class="profile__name" id="d-name"></h2>
+              <p class="muted" id="d-meta"></p>
+            </div>
+            <span class="blood" id="d-blood" title="Tipo sanguíneo"></span>
+          </div>
+          <div class="profile__actions">
+            <button class="btn btn--primary btn--sm" id="d-open-donation" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-drop"/></svg>Registrar doação</button>
+            <button class="btn btn--secondary btn--sm" id="d-open-edit" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>Editar ficha</button>
+            <button class="btn btn--ghost btn--sm" id="d-logout" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-logout"/></svg>Sair</button>
+          </div>
+        </article>
+
+        <div class="split">
+          <section class="stack" aria-labelledby="t-d-alertas">
+            <div class="section-head">
+              <h2 class="section__title" id="t-d-alertas">Alertas compatíveis</h2>
+              <button class="btn btn--ghost btn--sm" id="d-refresh" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Atualizar</button>
+            </div>
+            <ul class="list" id="d-alerts" aria-live="polite"></ul>
+            <div class="empty" id="d-empty" hidden></div>
+          </section>
+
+          <aside class="stack" aria-label="Elegibilidade e ficha">
+            <article class="card eligibility" id="d-elig"></article>
+            <article class="card" aria-labelledby="t-d-ficha">
+              <h2 class="card__title" id="t-d-ficha">Minha ficha</h2>
+              <dl class="kv" id="d-ficha"></dl>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ INSTITUIÇÃO ============================ -->
+    <section class="view" data-view="instituicao" aria-labelledby="t-inst" hidden>
+      <header class="view__head">
+        <p class="eyebrow">Perfil</p>
+        <h1 class="view__title" id="t-inst" tabindex="-1">Instituição</h1>
+        <p class="view__lead">Hemocentros e hospitais com hemoterapia cadastram-se, aguardam a aprovação e publicam alertas de sangue.</p>
+      </header>
+
+      <div id="i-guest" class="card auth" data-auth>
+        <fieldset class="segmented">
+          <legend class="visually-hidden">Como deseja continuar?</legend>
+          <label class="segmented__item"><input type="radio" name="i-mode" value="login" checked><span class="segmented__label">Já cadastrada</span></label>
+          <label class="segmented__item"><input type="radio" name="i-mode" value="register"><span class="segmented__label">Cadastrar instituição</span></label>
+        </fieldset>
+
+        <form id="i-form-login" class="form" data-mode="login" novalidate>
+          <div class="field">
+            <label class="field__label" for="i-login-cnpj">CNPJ</label>
+            <input class="field__control" id="i-login-cnpj" name="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" required autocomplete="off" data-mask="cnpj" pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}" data-pattern-message="O CNPJ deve ter 14 números.">
+          </div>
+          <div class="form__actions"><button class="btn btn--primary btn--block" type="submit">Entrar</button></div>
+        </form>
+
+        <form id="i-form-register" class="form form--grid" data-mode="register" novalidate hidden>
+          <div class="field field--wide">
+            <label class="field__label" for="i-nome">Nome da instituição</label>
+            <input class="field__control" id="i-nome" name="nome" type="text" required minlength="3" maxlength="120" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label class="field__label" for="i-cnpj">CNPJ</label>
+            <input class="field__control" id="i-cnpj" name="cnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00" required autocomplete="off" data-mask="cnpj" pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}" data-pattern-message="O CNPJ deve ter 14 números.">
+          </div>
+          <div class="field">
+            <label class="field__label" for="i-tipo">Tipo</label>
+            <select class="field__control" id="i-tipo" name="tipo" required>
+              <option value="HEMOCENTRO">Hemocentro</option>
+              <option value="HOSPITAL">Hospital com hemoterapia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="i-cidade">Cidade</label>
+            <input class="field__control" id="i-cidade" name="cidade" type="text" required minlength="2" maxlength="60" autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label class="field__label" for="i-canal">Canal oficial</label>
+            <input class="field__control" id="i-canal" name="canalOficial" type="text" required minlength="5" maxlength="150" aria-describedby="i-canal-hint">
+            <p class="field__hint" id="i-canal-hint">Site, e-mail ou telefone.</p>
+          </div>
+          <p class="note field--wide"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>O cadastro fica pendente até a aprovação do Administrador.</p>
+          <div class="form__actions field--wide"><button class="btn btn--primary btn--block" type="submit">Enviar cadastro</button></div>
+        </form>
+      </div>
+
+      <div id="i-session" hidden>
+        <article class="card profile" aria-label="Dados da instituição">
+          <div class="profile__main">
+            <span class="avatar avatar--square" id="i-avatar" aria-hidden="true"></span>
+            <div class="profile__text">
+              <h2 class="profile__name" id="i-name"></h2>
+              <p class="muted" id="i-meta"></p>
+            </div>
+            <span class="pill" id="i-status"></span>
+          </div>
+          <dl class="kv" id="i-ficha"></dl>
+          <div class="profile__actions">
+            <button class="btn btn--primary btn--sm" id="i-open-alert" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Publicar alerta</button>
+            <button class="btn btn--secondary btn--sm" id="i-refresh-status" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Atualizar status</button>
+            <button class="btn btn--ghost btn--sm" id="i-logout" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-logout"/></svg>Sair</button>
+          </div>
+        </article>
+
+        <div class="callout" id="i-notice" role="status"></div>
+
+        <section class="stack" aria-labelledby="t-i-alertas">
+          <h2 class="section__title" id="t-i-alertas">Meus alertas</h2>
+          <ul class="list" id="i-alerts" aria-live="polite"></ul>
+          <div class="empty" id="i-empty" hidden></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================ ADMINISTRADOR ============================ -->
+    <section class="view" data-view="admin" aria-labelledby="t-admin" hidden>
+      <header class="view__head">
+        <p class="eyebrow">Moderação</p>
+        <h1 class="view__title" id="t-admin" tabindex="-1">Administrador</h1>
+        <p class="view__lead">Confira o CNPJ e o canal oficial antes de aprovar. Só instituições aprovadas publicam alertas.</p>
+      </header>
+
+      <div id="a-guest" class="card auth">
+        <div class="auth__intro">
+          <span class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg></span>
+          <div>
+            <h2 class="card__title auth__title">Área restrita</h2>
+            <p class="muted">Digite a senha do administrador, a mesma usada no menu do terminal.</p>
+          </div>
+        </div>
+        <form id="a-form-login" class="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="a-senha">Senha do administrador</label>
+            <div class="password">
+              <input class="field__control password__input" id="a-senha" name="senha" type="password" required autocomplete="current-password">
+              <button class="icon-btn password__toggle" id="a-senha-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="a-senha"><svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg></button>
+            </div>
+          </div>
+          <div class="form__actions"><button class="btn btn--primary btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>Entrar</button></div>
+        </form>
+      </div>
+
+      <div id="a-session" class="stack" hidden>
+        <div class="stats" id="a-stats">
+          <div class="stat card"><span class="stat__value" id="a-count-pend">0</span><span class="stat__label">Pendentes</span></div>
+          <div class="stat card"><span class="stat__value" id="a-count-ok">0</span><span class="stat__label">Aprovadas</span></div>
+          <div class="stat card"><span class="stat__value" id="a-count-rej">0</span><span class="stat__label">Rejeitadas</span></div>
+        </div>
+
+        <div class="toolbar">
+          <fieldset class="segmented segmented--auto">
+            <legend class="visually-hidden">Filtro de instituições</legend>
+            <label class="segmented__item"><input type="radio" name="a-filter" value="PENDENTE" checked><span class="segmented__label">Pendentes</span></label>
+            <label class="segmented__item"><input type="radio" name="a-filter" value="TODAS"><span class="segmented__label">Todas</span></label>
+          </fieldset>
+          <div class="toolbar__group">
+            <button class="btn btn--ghost btn--sm" id="a-refresh" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>Atualizar</button>
+            <button class="btn btn--ghost btn--sm" id="a-logout" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-logout"/></svg>Sair</button>
+          </div>
+        </div>
+
+        <ul class="list" id="a-list" aria-live="polite"></ul>
+        <div class="empty" id="a-empty" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============================ REQUISITOS (RF06) ============================ -->
+    <section class="view" data-view="regras" aria-labelledby="t-regras" hidden>
+      <header class="view__head">
+        <p class="eyebrow">Informação</p>
+        <h1 class="view__title" id="t-regras" tabindex="-1">Requisitos para doar</h1>
+        <p class="view__lead">Referência rápida antes de ir doar. A triagem clínica no local é sempre a palavra final.</p>
+      </header>
+      <div class="grid grid--3" id="r-grid">
+        <article class="card"><h2 class="card__title">Requisitos básicos</h2><ul class="checklist" id="r-req"></ul></article>
+        <article class="card"><h2 class="card__title">Impedimentos temporários</h2><ul class="checklist checklist--warn" id="r-imp"></ul></article>
+        <article class="card"><h2 class="card__title">Intervalos entre doações</h2><ul class="checklist" id="r-int"></ul></article>
+      </div>
+      <div class="callout callout--danger" id="r-error" role="alert" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Alerta Vida · UNA Sete Lagoas · Algoritmos e Programação</p>
+    <p class="muted">O sistema apenas conecta e informa. A doação acontece diretamente entre o doador e a instituição.</p>
+  </footer>
+
+  <!-- ============================ DIÁLOGOS ============================ -->
+  <dialog class="modal" id="d-dialog-edit" aria-labelledby="d-dialog-edit-title">
+    <div class="modal__panel">
+      <header class="modal__head"><h2 class="modal__title" id="d-dialog-edit-title">Editar ficha</h2><button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></header>
+      <form id="d-form-edit" class="form" novalidate>
+        <div class="field"><label class="field__label" for="d-edit-nome">Nome</label><input class="field__control" id="d-edit-nome" name="nome" type="text" required minlength="3" maxlength="100" autocomplete="name"></div>
+        <div class="field"><label class="field__label" for="d-edit-cidade">Cidade</label><input class="field__control" id="d-edit-cidade" name="cidade" type="text" required minlength="2" maxlength="60" autocomplete="address-level2"></div>
+        <div class="field"><label class="field__label" for="d-edit-tipo">Tipo sanguíneo</label><select class="field__control" id="d-edit-tipo" name="tipoSanguineo" required data-blood-select></select></div>
+        <div class="form__actions"><button class="btn btn--ghost" type="button" data-close-dialog>Cancelar</button><button class="btn btn--primary" type="submit">Salvar</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="d-dialog-donation" aria-labelledby="d-dialog-donation-title">
+    <div class="modal__panel">
+      <header class="modal__head"><h2 class="modal__title" id="d-dialog-donation-title">Registrar doação</h2><button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></header>
+      <form id="d-form-donation" class="form" novalidate>
+        <div class="field">
+          <label class="field__label" for="d-donation-date">Data da última doação</label>
+          <input class="field__control" id="d-donation-date" name="data" type="date" required aria-describedby="d-donation-hint">
+          <p class="field__hint" id="d-donation-hint">Usamos a data para calcular quando você poderá doar novamente.</p>
+        </div>
+        <div class="form__actions"><button class="btn btn--ghost" type="button" data-close-dialog>Cancelar</button><button class="btn btn--primary" type="submit">Registrar</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="i-dialog-alert" aria-labelledby="i-dialog-alert-title">
+    <div class="modal__panel">
+      <header class="modal__head"><h2 class="modal__title" id="i-dialog-alert-title">Publicar alerta</h2><button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></header>
+      <form id="i-form-alert" class="form" novalidate>
+        <div class="field">
+          <label class="field__label" for="i-alert-cidade">Cidade da campanha</label>
+          <input class="field__control" id="i-alert-cidade" name="cidade" type="text" required minlength="2" maxlength="60" autocomplete="off" aria-describedby="i-alert-cidade-hint">
+          <p class="field__hint" id="i-alert-cidade-hint">Só doadores desta cidade verão o alerta.</p>
+        </div>
+        <div class="field"><label class="field__label" for="i-alert-local">Local da doação</label><input class="field__control" id="i-alert-local" name="local" type="text" required minlength="3" maxlength="150" placeholder="Endereço ou unidade" autocomplete="off"></div>
+        <div class="field"><label class="field__label" for="i-alert-tipo">Tipo sanguíneo solicitado</label><select class="field__control" id="i-alert-tipo" name="tipoSanguineo" required data-blood-select><option value="">Selecione</option></select></div>
+        <div class="field">
+          <label class="field__label" for="i-alert-link">Link oficial de agendamento</label>
+          <input class="field__control" id="i-alert-link" name="link" type="url" required minlength="12" pattern="https://\S+" placeholder="https://" autocomplete="off" aria-describedby="i-alert-link-hint" data-pattern-message="O link precisa começar com https:// e não pode ter espaços.">
+          <p class="field__hint" id="i-alert-link-hint">Precisa começar com https://</p>
+        </div>
+        <div class="form__actions"><button class="btn btn--ghost" type="button" data-close-dialog>Cancelar</button><button class="btn btn--primary" type="submit">Publicar</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="a-dialog-reject" aria-labelledby="a-dialog-reject-title">
+    <div class="modal__panel">
+      <header class="modal__head"><h2 class="modal__title" id="a-dialog-reject-title">Rejeitar cadastro?</h2><button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></header>
+      <p>Você vai rejeitar o cadastro de <strong id="a-reject-name"></strong>. Essa decisão não pode ser desfeita.</p>
+      <form id="a-form-reject" class="form" novalidate>
+        <div class="form__actions"><button class="btn btn--ghost" type="button" data-close-dialog>Cancelar</button><button class="btn btn--danger" type="submit">Rejeitar cadastro</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ============================ NOTIFICAÇÕES ============================ -->
+  <div class="toasts" id="toasts" role="region" aria-label="Notificações"></div>
+</body>
+</html>
